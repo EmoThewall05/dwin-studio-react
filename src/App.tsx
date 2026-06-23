@@ -75,7 +75,7 @@ export default function App() {
   const fetchState = async () => {
     try {
       setIsLoading(true);
-      const res = await fetch("/api/state");
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "https://dwin-studio-v4.meradivin.workers.dev"}/api/state`);
       if (!res.ok) throw new Error("Could not fetch server state");
       const data = await res.json();
       setState(data);
@@ -90,7 +90,7 @@ export default function App() {
   const updateServerState = async (newState: AppState) => {
     try {
       setState(newState);
-      await fetch("/api/state", {
+      await fetch(`${import.meta.env.VITE_API_URL || "https://dwin-studio-v4.meradivin.workers.dev"}/api/state`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newState),
@@ -228,7 +228,7 @@ export default function App() {
 
     try {
       const chatPayload = currentChats.slice(-8); // send context memory buffer of last 8 messages
-      const res = await fetch("/api/chat", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "https://dwin-studio-v4.meradivin.workers.dev"}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -302,7 +302,7 @@ export default function App() {
   const handleResetToDefault = async () => {
     try {
       setIsLoading(true);
-      const res = await fetch("/api/state/reset", { method: "POST" });
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "https://dwin-studio-v4.meradivin.workers.dev"}/api/state/reset`, { method: "POST" });
       const data = await res.json();
       setState(data.state);
     } catch (err) {
